@@ -1,6 +1,7 @@
 // 공통적으로 쓰이는 변수 또는 함수 모음
 // 자료형이 없을 시 유추를 통해 자료형을 할당
 import 'package:flutter/material.dart';
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/services.dart';
 
@@ -30,6 +31,20 @@ const titles = [
   '입력한 정보가 맞는지 확인해주세요.',
 ];
 
+int soulNumber(DateTime b) { // 생년 월일로 소울 넘버를 계산하는 함수
+  int n = b.year + b.month + b.day;
+  while (n > 9) {
+    n = n.toString().split('').map(int.parse).reduce((a,c) => a + c);
+  }
+  return n;
+}
+
+Future<Map> loadSoulCard(int number) async {
+  final text = await rootBundle.loadString('assets/soul_cards_data.json');
+  final List cards = jsonDecode(text);
+  return cards.firstWhere((c) => c['number'] == number);
+}
+
 const glow = BoxDecoration(
   shape: BoxShape.circle,
   boxShadow: [BoxShadow(color: Color(0x66FFD54f),blurRadius: 5)]
@@ -51,3 +66,5 @@ Future<void> saveMoon(int v) async {
 final moon = ValueNotifier<int> (10);
 
 void toast(String msg) => MethodChannel('toast').invokeMethod('show',msg);
+
+void openUrl(String url) => MethodChannel('toast').invokeMethod('open',Uri.encodeFull(url));

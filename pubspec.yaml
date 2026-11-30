@@ -57,6 +57,7 @@ flutter:
   assets:
     - assets/
     - assets/icons/
+    - assets/tarot_cards/
 
   fonts:
     - family: NanumMyeongjo

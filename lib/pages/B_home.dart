@@ -30,12 +30,12 @@ class BHome extends StatelessWidget {
                 bottom: -0,
                 child: Transform.flip(flipY: true, child: clouds()),
               ),
-              content(),
+              content(context),
               Positioned(
                 right: 15,
                 top: 40,
                 child: GestureDetector(
-                  onTap: () => Navigator.push(context,MaterialPageRoute(builder: (_) => SoulPage())),
+                  onTap: () => Navigator.push(context,MaterialPageRoute(builder: (_) => MoonAddPage())),
                   child: Row(
                     children: [
                       Container(decoration: glow,width: 36,height: 36,
@@ -55,7 +55,7 @@ class BHome extends StatelessWidget {
     );
   }
 
-  Widget content() => Column(
+  Widget content(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       SizedBox(height: 120),
@@ -78,49 +78,52 @@ class BHome extends StatelessWidget {
       SizedBox(height: 12),
       Padding(
         padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
-        child: Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: Color(0x66B07CFF),
-                blurRadius: 24,
-                spreadRadius: 0.5,
-              ),
-            ],
-          ),
-          child: Stack(
-            children: [
-              Image.asset('assets/daily_tarot_soul_card.png'),
-              Positioned(
-                right: 24,
-                top: 60,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      'Soul Card',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'NanumMyeongjo',
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                    Text(
-                      '운명적인 나만의 데일리 카드!\n매일 하루를 카운셀링 받으세요.',
-                      textAlign: TextAlign.right,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'NanumMyeongjo',
-                        fontSize: 15,
-                      ),
-                    ),
-                  ],
+        child: GestureDetector(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SoulPage())),
+          child: Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x66B07CFF),
+                  blurRadius: 24,
+                  spreadRadius: 0.5,
                 ),
-              ),
-            ],
+              ],
+            ),
+            child: Stack(
+              children: [
+                Image.asset('assets/daily_tarot_soul_card.png'),
+                Positioned(
+                  right: 24,
+                  top: 60,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        'Soul Card',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontFamily: 'NanumMyeongjo',
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
+                      ),
+                      Text(
+                        '운명적인 나만의 데일리 카드!\n매일 하루를 카운셀링 받으세요.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontFamily: 'NanumMyeongjo',
+                          fontSize: 15,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -145,17 +148,9 @@ class BHome extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
           children: [
-            tarotCard(
-              'assets/love_tarot.png',
-              '인연 타로',
-              '지금은 힘들지만 그래도,\n그 사람과 인연이 될 수 있을까?',
-            ),
+            tarotCard('assets/love_tarot.png', '인연 타로', '지금은 힘들지만 그래도,\n그 사람과 인연이 될 수 있을까?'),
             SizedBox(width: 12),
-            tarotCard(
-              'assets/fruit_tarot.png',
-              '열매 타로',
-              '지금은 생각하고 있는 일은\n어떤 결과로 이어질까?',
-            ),
+            tarotCard('assets/fruit_tarot.png', '열매 타로', '지금 생각하고 있는 일은\n어떤 결과로 이어질까?'),
           ],
         ),
       ),
@@ -176,22 +171,25 @@ class BHome extends StatelessWidget {
       SizedBox(height: 12),
       Padding(
         padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
-        child: Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
-          child: Stack(children: [Image.asset('assets/daily_master.png',width: double.infinity,fit: BoxFit.fitWidth,),
-          Positioned(
-            left: 20,
-            top: 20,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('당신을 위한 상담',style: TextStyle(color: Colors.white,fontFamily: 'NanumMyeongjo',fontWeight: FontWeight.bold,fontSize: 18),),
-                Text("당신만을 위해 모인 '데일리마스터'와\n직접 이야기를 나누어 보세요.",style: TextStyle(color: Colors.white,
-                fontFamily: 'NanumMyeongjo',fontSize: 15),)
-              ],
-            ),
-          )]),
+        child: GestureDetector(
+          onTap: () => openUrl('https://ko.wikipedia.org/wiki/타로'),
+          child: Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
+            child: Stack(children: [Image.asset('assets/daily_master.png',width: double.infinity,fit: BoxFit.fitWidth,),
+            Positioned(
+              left: 20,
+              top: 20,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('당신만을 위한 상담',style: TextStyle(color: Colors.white,fontFamily: 'NanumMyeongjo',fontWeight: FontWeight.bold,fontSize: 18),),
+                  Text("당신을 위해 모인 ‘데일리마스터’와\n직접 이야기를 나누어 보세요.",style: TextStyle(color: Colors.white,
+                  fontFamily: 'NanumMyeongjo',fontSize: 15),)
+                ],
+              ),
+            )]),
+          ),
         ),
       ),
       SizedBox(height: 100),
@@ -212,7 +210,9 @@ class BHome extends StatelessWidget {
   );
 }
 
-Widget tarotCard(String img, String title, String desc) => Container(
+Widget tarotCard(String img, String title, String desc) => GestureDetector(
+  onTap: () => toast('준비 중입니다.'),
+  child: Container(
   width: 205,
   height: 205,
   clipBehavior: Clip.antiAlias,
@@ -248,5 +248,6 @@ Widget tarotCard(String img, String title, String desc) => Container(
         ),
       ),
     ],
+  ),
   ),
 );
