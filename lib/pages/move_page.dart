@@ -1,37 +1,167 @@
 import 'package:flutter/material.dart';
 
-class MovePage extends StatelessWidget {
+import 'dart:math';
+
+import 'package:test_1/pages/B_home.dart';
+
+class MovePage extends StatefulWidget {
   final DateTime birth;
   final Map card;
+
   const MovePage({super.key, required this.birth, required this.card});
+
+  @override
+  State<MovePage> createState() => _MovePageState();
+}
+
+class _MovePageState extends State<MovePage> {
+  bool moved = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration(milliseconds: 1500), () {
+      if (!mounted) return;
+      moved = true;
+      setState(() {});
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
+    final card = widget.card;
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         children: [
           //가운데 위 로고
-          Positioned(left: (w - 60) / 2, top: 72,width: 60,child: Image.asset('assets/graphic.png')),
+          AnimatedPositioned(
+            duration: Duration(milliseconds: 700),
+            curve: Curves.easeInOut,
+            left: moved ? 155 : (w - 90) / 2,
+            top: moved ? 46 : 40,
+            width: moved ? 65 : 65,
+            child: Image.asset('assets/graphic.png'),
+          ),
           //로고 아래 카드 번호와 이름
           Positioned(
             left: 0,
             right: 0,
             top: 126,
-            child: Text('${card['number']}번 ${card['name']}',textAlign: TextAlign.center,
-          style: TextStyle(fontFamily: 'NanumMyeongjo',color: Colors.white,fontSize: 17),),
+            child: AnimatedOpacity(
+              duration: Duration(milliseconds: 300),
+              opacity: moved ? 0 : 1,
+              child: Text(
+                '${card['number']}번 ${card['name']}',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'NanumMyeongjo',
+                  color: Colors.white,
+                  fontSize: 17,
+                ),
+              ),
+            ),
           ),
           //가운데 카드 그림
-          Positioned(left: (w - 218) / 2,
-          top: 269,
-          width: 218,
-          height: 311,
-          child: ClipRRect(borderRadius: BorderRadiusGeometry.circular(8),
-          child: Image.asset('assets/tarot_cards/${card['image']}',
-          fit: BoxFit.cover,),),)
+          AnimatedPositioned(
+            duration: Duration(milliseconds: 1200),
+            curve: Curves.easeOutCubic,
+            left: moved ? 35 : (w - 218) / 2,
+            top: moved ? 49 : 269,
+            width: moved ? 110 : 218,
+            height: moved ? 157 : 311,
+            child: TweenAnimationBuilder<double>(
+              duration: Duration(milliseconds: 1200),
+              curve: Curves.easeOutCubic,
+              tween: Tween(begin: 0, end: moved ? -2 * pi : 0.0),
+              builder: (_, a, child) => Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.identity()
+                  ..setEntry(3, 2, 0.002)
+                  ..rotateY(a),
+                child: child,
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset(
+                  'assets/tarot_cards/${card['image']}',
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 163,
+            top: 98,
+            right: 0,
+            child: AnimatedOpacity(
+              duration: Duration(milliseconds: 600),
+              opacity: moved ? 1 : 0,
+              child: Text(
+                '${widget.birth.year}년 ${widget.birth.month}월 ${widget.birth.day}일생,'
+                '\n\n당신의 소울카드는\n${card['number']}번 ${card['name']} 입니다.',
+                style: TextStyle(
+                  fontFamily: 'NanumMyeongjo',
+                  color: Colors.white,
+                  fontSize: 15,
+                  height: 1.8,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+          //moved가 true가 되면 나타나는 소울카드 설명
+          Positioned(
+            left: 16,
+            right: 16,
+            top: 278,
+            child: AnimatedOpacity(
+              duration: Duration(milliseconds: 600),
+              opacity: moved ? 1 : 0,
+              child: Text(
+                // 글에 \n이 있으면 그대로, 없으면 쉼표와 마침표 뒤에서 줄바꿈
+                card['storytelling'].contains('\n')
+                    ? card['storytelling']
+                    : card['storytelling'].replaceAll('. ', '.\n'),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'NanumMyeongjo',
+                  color: Colors.white,
+                  fontSize: 15,
+                  letterSpacing: -0.3,
+                  height: 2.3,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 80,
+            child: AnimatedOpacity(
+              duration: Duration(milliseconds: 600),
+              opacity: moved ? 1 : 0,
+              child: GestureDetector(
+                onTap: moved ? () => Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (_) => BHome()),
+                  (r) => false) : null,
+                child: Container(
+                  width: 52.3,
+                  height: 52.3,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white),
+                  ),
+                  child: Icon(Icons.close, color: Colors.white, size: 30),
+                ),
+              ),
+            ),
+          ),
         ],
-      )
+      ),
     );
   }
 }
