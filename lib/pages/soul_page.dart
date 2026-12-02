@@ -159,18 +159,8 @@ class _SoulPageState extends State<SoulPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xff351157), Color(0xff280D43)],
-            stops: [0.1, 0.8],
-          ),
-        ),
-        child: Stack(
+      body: bBg(
+        Stack(
           children: [
             //위쪽 구름
             bCloud(170, 30, flipY: true, flip: true, width: 220),
@@ -325,7 +315,7 @@ class _SoulPageState extends State<SoulPage> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Container(child: Image.asset('assets/moon.png', width: 45)),
+               Image.asset('assets/moon.png', width: 45),
                 SizedBox(width: 8),
                 Text(
                   '달 10개로 소울카드 찾기',

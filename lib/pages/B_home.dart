@@ -9,25 +9,15 @@ class BHome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xff351157), Color(0xff280D43)],
-            stops: [0.1, 0.8],
-          ),
-        ),
-        child: SingleChildScrollView(
+      body: bBg(
+        SingleChildScrollView(
           child: Stack(
             children: [
               Positioned(left: 0, right: 0, top: 0,child: Transform.flip(flipX: true,child: clouds())),
               Positioned(
                 left: 0,
                 right: 0,
-                bottom: -0,
+                bottom: 0,
                 child: Transform.flip(flipY: true, child: clouds()),
               ),
               content(context),
@@ -62,19 +52,7 @@ class BHome extends StatelessWidget {
       Center(child: Image.asset('assets/Daily Tarot.png', width: 250)),
       Center(child: Image.asset('assets/graphic.png', width: 60)),
       SizedBox(height: 7),
-      Padding(
-        padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
-        child: Text(
-          'Daily Tarot Soul Card',
-          textAlign: TextAlign.left,
-          style: TextStyle(
-            fontFamily: 'NanumMyeongjo',
-            color: Colors.white,
-            fontSize: 21,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      sectionTitle('Daily Tarot Soul Card'),
       SizedBox(height: 12),
       Padding(
         padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
@@ -128,19 +106,7 @@ class BHome extends StatelessWidget {
         ),
       ),
       SizedBox(height: 40),
-      Padding(
-        padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
-        child: Text(
-          'Daily Tarot List',
-          textAlign: TextAlign.left,
-          style: TextStyle(
-            fontFamily: 'NanumMyeongjo',
-            color: Colors.white,
-            fontSize: 21,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      sectionTitle('Daily Tarot List'),
       SizedBox(height: 12),
       SizedBox(
         height: 205,
@@ -155,19 +121,7 @@ class BHome extends StatelessWidget {
         ),
       ),
       SizedBox(height: 30),
-      Padding(
-        padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
-        child: Text(
-          'Daily Master',
-          textAlign: TextAlign.left,
-          style: TextStyle(
-            fontFamily: 'NanumMyeongjo',
-            color: Colors.white,
-            fontSize: 21,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      sectionTitle('Daily Master'),
       SizedBox(height: 12),
       Padding(
         padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
@@ -250,4 +204,9 @@ Widget tarotCard(String img, String title, String desc) => GestureDetector(
     ],
   ),
   ),
+);
+
+Widget sectionTitle(String t) => Padding(
+  padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
+  child: Text(t,style: TextStyle(fontFamily: 'NanumMyeongjo',color: Colors.white,fontSize: 21,fontWeight: FontWeight.bold),),
 );

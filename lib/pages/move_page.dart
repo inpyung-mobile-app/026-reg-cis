@@ -21,9 +21,8 @@ class _MovePageState extends State<MovePage> {
   void initState() {
     super.initState();
     Future.delayed(Duration(milliseconds: 1500), () {
-      if (!mounted) return;
-      moved = true;
-      setState(() {});
+      if (mounted)
+      setState(()=> moved = true);
     });
   }
 
@@ -41,7 +40,7 @@ class _MovePageState extends State<MovePage> {
             curve: Curves.easeInOut,
             left: moved ? 155 : (w - 90) / 2,
             top: moved ? 46 : 40,
-            width: moved ? 65 : 65,
+            width: 65,
             child: Image.asset('assets/graphic.png'),
           ),
           //로고 아래 카드 번호와 이름

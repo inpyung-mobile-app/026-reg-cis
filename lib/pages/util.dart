@@ -31,13 +31,7 @@ const titles = [
   '입력한 정보가 맞는지 확인해주세요.',
 ];
 
-int soulNumber(DateTime b) { // 생년 월일로 소울 넘버를 계산하는 함수
-  int n = b.year + b.month + b.day;
-  while (n > 9) {
-    n = n.toString().split('').map(int.parse).reduce((a,c) => a + c);
-  }
-  return n;
-}
+int soulNumber(DateTime b) => (b.year + b.month + b.day - 1) % 9 + 1;
 
 Future<Map> loadSoulCard(int number) async {
   final text = await rootBundle.loadString('assets/soul_cards_data.json');
@@ -62,6 +56,21 @@ Future<void> saveMoon(int v) async {
   final p = await SharedPreferences.getInstance();
   await p.setInt('moon',v);
 }
+
+//보라색 세로 그라데이션 배경
+Widget bBg(Widget child) => Container(
+  width: double.infinity,
+  height: double.infinity,
+  decoration: BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xff351157), Color(0xff280D43)],
+      stops: [0.1, 0.8],
+    ),
+  ),
+  child: child,
+);
 
 final moon = ValueNotifier<int> (10);
 
