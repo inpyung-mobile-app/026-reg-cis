@@ -44,11 +44,13 @@ class _SoulPageState extends State<SoulPage> {
       child: IgnorePointer(child: Center(child: Container(width: 14, height: 1.5, color: Colors.white54))),
     );
 
-    List<Widget> nums (int first, int len) => [
+    List<Widget> nums (int first, int len) => [         // 숫자 휠 안에 들어갈 숫자 글씨 목록 만들어 줌
       for (int i = 0; i < len; i++)
         Center(child: Text('${i + first}'.padLeft(2,'0'),style: TextStyle(fontFamily: 'NotoSansKR',fontWeight: FontWeight.w600,
         color: Colors.white,fontSize: 22),),)
     ];
+
+
     // 숫자 목록을 위아래로 돌리는 휠 하나 (first: 첫 숫자, len: 개수, start: 처음 선택될 숫자)
     Widget wheel(double w, FixedExtentScrollController ctrl, int first, int len, Function(int) on, {bool loop = false}) =>
         SizedBox(

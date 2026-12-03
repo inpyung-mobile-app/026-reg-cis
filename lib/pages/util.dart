@@ -83,3 +83,6 @@ void toast(String msg) => MethodChannel('toast').invokeMethod('show',msg);
 
 //Kotlin에 요청해서 주소를 열어주는 거
 void openUrl(String url) => MethodChannel('toast').invokeMethod('open',Uri.encodeFull(url));
+
+
+

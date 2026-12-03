@@ -131,9 +131,10 @@ class BHome extends StatelessWidget {
         child: GestureDetector(
           onTap: () => openUrl('https://ko.wikipedia.org/wiki/타로'),
           child: Container(
-            clipBehavior: Clip.antiAlias,
+            clipBehavior: Clip.antiAlias,               // 이미지를 둥글게 잘라줌
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
-            child: Stack(children: [Image.asset('assets/daily_master.png',width: double.infinity,fit: BoxFit.fitWidth,),
+            child: Stack(children: [Image.asset('assets/daily_master.png',width: double.infinity,
+              fit: BoxFit.fitWidth), // 가로 폭에 맞추고 세로는 비율대로 fit: BoxFit.fitWidth
             Positioned(
               left: 20,
               top: 20,
@@ -174,7 +175,7 @@ Widget tarotCard(String img, String title, String desc) => GestureDetector(
   child: Container(
   width: 205,
   height: 205,
-  clipBehavior: Clip.antiAlias,
+  clipBehavior: Clip.antiAlias,         //이미지를 둥글게 부드럽게 잘라줌
   decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
   child: Stack(
     children: [
