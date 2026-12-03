@@ -31,14 +31,18 @@ const titles = [
   '입력한 정보가 맞는지 확인해주세요.',
 ];
 
+//연 + 월 + 일을 더해서 9가지 카드가 나올수있게 계산 해주는거
 int soulNumber(DateTime b) => (b.year + b.month + b.day - 1) % 9 + 1;
 
+
+// 번호에 맞는 카드를 꺼내주는거
 Future<Map> loadSoulCard(int number) async {
   final text = await rootBundle.loadString('assets/soul_cards_data.json');
   final List cards = jsonDecode(text);
   return cards.firstWhere((c) => c['number'] == number);
 }
 
+//달 뒤의 은은한 빛 효과
 const glow = BoxDecoration(
   shape: BoxShape.circle,
   boxShadow: [BoxShadow(color: Color(0x66FFD54f),blurRadius: 5)]
@@ -50,7 +54,7 @@ Future<void> loadMoon() async {
   moon.value = p.getInt('moon') ?? 10;
 }
 
-//moon를 바꾸로 저장하는 함수
+//moon를 바꾸고 기기에도 저장해주는 함수
 Future<void> saveMoon(int v) async {
   moon.value = v;
   final p = await SharedPreferences.getInstance();
@@ -74,6 +78,8 @@ Widget bBg(Widget child) => Container(
 
 final moon = ValueNotifier<int> (10);
 
+// Kotlin에 요청해서 토스트를 띄워주는거
 void toast(String msg) => MethodChannel('toast').invokeMethod('show',msg);
 
+//Kotlin에 요청해서 주소를 열어주는 거
 void openUrl(String url) => MethodChannel('toast').invokeMethod('open',Uri.encodeFull(url));

@@ -5,8 +5,8 @@ import 'dart:math';
 import 'package:test_1/pages/B_home.dart';
 
 class MovePage extends StatefulWidget {
-  final DateTime birth;
-  final Map card;
+  final DateTime birth;  //생일 정보
+  final Map card;   //카드 정보
 
   const MovePage({super.key, required this.birth, required this.card});
 
@@ -15,10 +15,10 @@ class MovePage extends StatefulWidget {
 }
 
 class _MovePageState extends State<MovePage> {
-  bool moved = false;
+  bool moved = false;  // false면 처음 모습, true면 이동한 모습
 
   @override
-  void initState() {
+  void initState() {    // 1.5초 뒤 moved를 true로 바꿔줌
     super.initState();
     Future.delayed(Duration(milliseconds: 1500), () {
       if (mounted)
@@ -35,7 +35,7 @@ class _MovePageState extends State<MovePage> {
       body: Stack(
         children: [
           //가운데 위 로고
-          AnimatedPositioned(
+          AnimatedPositioned(   // 위치와 크기가 바뀌면 천천히 이동함
             duration: Duration(milliseconds: 700),
             curve: Curves.easeInOut,
             left: moved ? 155 : (w - 90) / 2,
@@ -70,7 +70,7 @@ class _MovePageState extends State<MovePage> {
             top: moved ? 49 : 269,
             width: moved ? 110 : 218,
             height: moved ? 157 : 311,
-            child: TweenAnimationBuilder<double>(
+            child: TweenAnimationBuilder<double>(  // y축으로 회전 시켜줌
               duration: Duration(milliseconds: 1200),
               curve: Curves.easeOutCubic,
               tween: Tween(begin: 0, end: moved ? -2 * pi : 0.0),
@@ -94,7 +94,7 @@ class _MovePageState extends State<MovePage> {
             left: 163,
             top: 98,
             right: 0,
-            child: AnimatedOpacity(
+            child: AnimatedOpacity(  // moved에 따라 투명도를 천천히 바꿈
               duration: Duration(milliseconds: 600),
               opacity: moved ? 1 : 0,
               child: Text(
@@ -142,7 +142,7 @@ class _MovePageState extends State<MovePage> {
             child: AnimatedOpacity(
               duration: Duration(milliseconds: 600),
               opacity: moved ? 1 : 0,
-              child: GestureDetector(
+              child: GestureDetector(   // moved일 때만 눌려서 홈으로 가게 해줌
                 onTap: moved ? () => Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (_) => BHome()),

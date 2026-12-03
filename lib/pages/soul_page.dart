@@ -11,9 +11,10 @@ class SoulPage extends StatefulWidget {
 }
 
 class _SoulPageState extends State<SoulPage> {
-  // 고른 생일
+  // 고른 생일을 기억 해주는거
   DateTime? birth;
 
+  //달이 부족하거나 생일을 안골랐으면 토스트 띄우고 달 10개 빼주고 다음 페이지로 넘겨주는거
   void find() async {
     if (moon.value < 10) {
       toast('달이 부족합니다. 달을 충전해주세요.');
@@ -28,6 +29,7 @@ class _SoulPageState extends State<SoulPage> {
     Navigator.push(context,MaterialPageRoute(builder: (_) => MovePage(birth: birth!,card: card)));
   }
 
+  // 년,월,일 휠이 있는 창 띄우는 거
   void pick() {
     final t = DateTime.now();
     int y = birth?.year ?? 2000, m = birth?.month ?? 1, d = birth?.day ?? 1;
@@ -54,6 +56,7 @@ class _SoulPageState extends State<SoulPage> {
       height: 178,
       child: Stack(
         children: [
+          // 숫자를 위 아래로 돌리는 휠
           ListWheelScrollView.useDelegate(
             controller: ctrl,
             itemExtent: 57,
@@ -72,6 +75,7 @@ class _SoulPageState extends State<SoulPage> {
     );
     showDialog(
       context: context,
+      //창 안에서 update로 그 부분만 갱신해주는거
       builder: (c) => StatefulBuilder(
         builder: (c, update) {
           // 선택한 년과 월의 마지막 날 (예: 2월이면 28 또는 29)
@@ -131,6 +135,7 @@ class _SoulPageState extends State<SoulPage> {
                     ),
                     TextButton(
                       onPressed: () {
+                        // 선택 중인 년,월,일
                         final date = DateTime(y, m, d);
                         if (!date.isBefore(DateTime(t.year, t.month, t.day))) {
                           toast('오늘 이전 날짜만 선택할 수 있어요.');
@@ -223,11 +228,13 @@ class _SoulPageState extends State<SoulPage> {
     ),
   );
 
+  //글자를 노란색으로 만들어주는거
   TextSpan yellow(String s) => TextSpan(
     text: s,
     style: TextStyle(color: Colors.yellow),
   );
 
+  //소울 넘버 설명 본문
   Widget boby() => Positioned(
     left: 0,
     right: 0,
@@ -262,6 +269,7 @@ class _SoulPageState extends State<SoulPage> {
     ),
   );
 
+  // 생일 버튼, 찾기 버튼, 안내 문구
   Widget bottom() => Positioned(
     left: 0,
     right: 0,

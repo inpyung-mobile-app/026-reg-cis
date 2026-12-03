@@ -31,6 +31,7 @@ class BHome extends StatelessWidget {
                       Container(decoration: glow,width: 36,height: 36,
                       child: Image.asset('assets/moon.png'),),
                       SizedBox(width: 4),
+                      //moon이 바뀌면 숫자만 다시 그려주는거
                       ValueListenableBuilder(valueListenable: moon,
                           builder:(_, v, _) => Text('$v',style: TextStyle(fontFamily: 'NotoSansKR',
                           fontSize: 20,fontWeight: FontWeight.bold,color: Colors.white),) )
@@ -45,6 +46,8 @@ class BHome extends StatelessWidget {
     );
   }
 
+
+  //홈 본문 전체(로고, 배너, 목록)
   Widget content(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -150,6 +153,7 @@ class BHome extends StatelessWidget {
     ],
   );
 
+  //구름들
   Widget clouds() => ConstrainedBox(
     constraints: BoxConstraints(maxHeight: 300),
     child: Stack(
@@ -164,6 +168,7 @@ class BHome extends StatelessWidget {
   );
 }
 
+//이미지,제목,설명을 받아 카드 하나를 만드는 거
 Widget tarotCard(String img, String title, String desc) => GestureDetector(
   onTap: () => toast('준비 중입니다.'),
   child: Container(
@@ -206,6 +211,8 @@ Widget tarotCard(String img, String title, String desc) => GestureDetector(
   ),
 );
 
+
+//흰색 굵은 제목 글씨
 Widget sectionTitle(String t) => Padding(
   padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
   child: Text(t,style: TextStyle(fontFamily: 'NanumMyeongjo',color: Colors.white,fontSize: 21,fontWeight: FontWeight.bold),),
