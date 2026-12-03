@@ -156,12 +156,12 @@ class MoonAddPage extends StatelessWidget {
     ),
   );
 
-  void buy(BuildContext c, int amout, String price) async {
+  void buy(BuildContext c, int amount, String price) async {
     final ok = await showDialog<bool>(
       context: c,
       builder: (d) => AlertDialog(
         title: Text('상품을 구매하시겠습니까?'),
-        content: Text('달 $amout개\n$price'),
+        content: Text('달 $amount개\n$price'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(d, false),
@@ -172,8 +172,8 @@ class MoonAddPage extends StatelessWidget {
       ),
     );
     if (ok != true) return;
-    saveMoon(moon.value + amout);
-    toast('달 $amout개 구매가 완료되었습니다.');
+    saveMoon(moon.value + amount);
+    toast('달 $amount개 구매가 완료되었습니다.');
   }
 
   Widget item(

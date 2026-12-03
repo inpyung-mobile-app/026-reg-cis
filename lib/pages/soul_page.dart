@@ -36,7 +36,7 @@ class _SoulPageState extends State<SoulPage> {
     // 년, 월 휠의 스크롤 컨트롤러 (창이 다시 그려져도 휠이 튀지 않게 밖에서 한 번만 만듦)
     final yc = FixedExtentScrollController(initialItem: y - 1900);
     final mc = FixedExtentScrollController(initialItem: m - 1);
-    //숫자 목록을 위 아래로 돌리는 휠 하나
+    //숫자 목록을 위 아래로 돌리는 휠
     Widget dash(double top) => Positioned(
       top: top,
       left: 0,
@@ -51,7 +51,7 @@ class _SoulPageState extends State<SoulPage> {
     ];
 
 
-    // 숫자 목록을 위아래로 돌리는 휠 하나 (first: 첫 숫자, len: 개수, start: 처음 선택될 숫자)
+    // 숫자 목록을 위아래로 돌리는 휠 (first: 첫 숫자, len: 개수)
     Widget wheel(double w, FixedExtentScrollController ctrl, int first, int len, Function(int) on, {bool loop = false}) =>
         SizedBox(
       width: w,
@@ -170,17 +170,17 @@ class _SoulPageState extends State<SoulPage> {
         Stack(
           children: [
             //위쪽 구름
-            bCloud(170, 30, flipY: true, flip: true, width: 220),
+            bCloud(180, 45, flipY: true, flip: true, width: 220),
             bCloud(-20, 20, flipY: true, width: 220),
-            bCloud(240, -10, flipY: true, width: 2),
-            bCloud(0, -20, flipY: true, flip: true, width: 200),
-            bCloud(170, -50, flipY: true, flip: true, width: 220),
+            bCloud(240, 20, flipY: true, width: 220),
+            bCloud(-10, -20, flipY: true, flip: true, width: 200),
+            bCloud(175, -45, flipY: true, width: 240),
             // 아랫쪽 구름
             bCloud(170, 650, width: 220),
             bCloud(-20, 670, flip: true, width: 220),
             bCloud(240, 690, width: 220),
             bCloud(0, 730, flip: true, width: 200),
-            bCloud(170, 750, flip: true, width: 220),
+            bCloud(170, 750, width: 220),
             back(context),
             title(),
             boby(),

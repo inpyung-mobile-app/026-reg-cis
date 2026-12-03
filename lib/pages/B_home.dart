@@ -190,9 +190,9 @@ Widget tarotCard(String img, String title, String desc) => GestureDetector(
               title,
               style: TextStyle(
                 color: Colors.white,
-                fontFamily: 'NanumMyeongjo',
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
+                fontFamily: 'No',
+                fontWeight: FontWeight.w900,
+                fontSize: 20,
               ),
             ),
             Text(
@@ -200,8 +200,8 @@ Widget tarotCard(String img, String title, String desc) => GestureDetector(
               style: TextStyle(
                 color: Colors.white,
                 fontFamily: 'NanumMyeongjo',
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
+                fontSize: 15,
+                fontWeight: FontWeight.w900,
               ),
             ),
           ],
